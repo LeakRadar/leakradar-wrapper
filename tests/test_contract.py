@@ -145,6 +145,7 @@ OPERATIONS = {
     "GET /transparency-stats": ("get_transparency_stats", {}),
     "POST /unlock": ("unlock_specific_leaks", {"leak_ids": ["abc"]}),
     "GET /exports": ("list_exports", {}),
+    "DELETE /exports/{export_id}": ("delete_export", {"export_id": 5}),
     "GET /notification_methods": ("list_notification_methods", {}),
     "POST /notification_methods": ("create_notification_method", {"data": {"type": "email"}}),
     "PATCH /notification_methods/{method_id}": ("update_notification_method", {"method_id": 2, "data": {}}),

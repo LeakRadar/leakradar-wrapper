@@ -507,6 +507,9 @@ print(path or "nothing to export")
   systems the file is readable by its owner only. It returns `None` when there was nothing to
   export, and raises `ValueError` when the export is not `COMPLETED` yet. Your API key is only
   sent to the API, never to the storage host the download URL points to.
+- `delete_export(export_id)` deletes a finished export and its file. Anyone holding a download URL
+  can fetch the file, so delete the export once you have your copy; it is otherwise deleted 3 days
+  after it was queued. It raises `ConflictError` while the export is still pending or running.
 
 ### Timeouts
 
@@ -932,6 +935,7 @@ same link (`help(LeakRadar.search_email)`).
 | `list_exports()` | [`list_exports`](https://docs.leakradar.io/#tag/exports/list_exports) |
 | `wait_for_export()` | [`list_exports`](https://docs.leakradar.io/#tag/exports/list_exports) |
 | `download_export()` | [`list_exports`](https://docs.leakradar.io/#tag/exports/list_exports) |
+| `delete_export()` | [`delete_export`](https://docs.leakradar.io/#tag/exports/delete_export) |
 
 ### Task status
 

@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- `delete_export()`: `DELETE /exports/{export_id}`, deletes a finished export and its file before
+  the automatic deletion (3 days after it was queued). It takes the export ID or the dict of the
+  export, and raises `ConflictError` while the export is still pending or running.
+
 ## 0.4.0 (2026-11-24)
 
 ### Added

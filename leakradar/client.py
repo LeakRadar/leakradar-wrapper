@@ -2744,6 +2744,21 @@ class LeakRadarClient:
         params = {"page": page, "page_size": page_size, "export_id": export_id}
         return await self._request("GET", "/exports", params=params)
 
+    async def delete_export(self, export_id: Union[int, str, Mapping[str, Any]]) -> _types.MessageResponse:
+        """
+        Delete a finished export and its file: the download URL stops working. This cannot be
+        undone, and the records you unlocked stay unlocked. Exports are otherwise deleted
+        automatically 3 days after they were queued.
+
+        :param export_id: The export ID, or the dict an export_*() method, wait_for_export() or
+            list_exports() returned.
+        :raises ConflictError: The export is still "PENDING" or "IN_PROGRESS".
+        :raises NotFoundError: None of your exports has this ID (or it is already deleted).
+
+        API: delete_export, https://docs.leakradar.io/#tag/exports/delete_export
+        """
+        return await self._request("DELETE", f"/exports/{self._export_id(export_id)}")
+
     # -------------------------
     # Notification methods / notifications / runs
     # -------------------------

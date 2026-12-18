@@ -1,6 +1,16 @@
 {
  "api_version": "1.0.0",
  "operations": {
+  "DELETE /exports/{export_id}": {
+   "body": [],
+   "operation_id": "delete_export",
+   "path": [
+    "export_id"
+   ],
+   "query": [],
+   "response": "MessageResponse",
+   "tag": "Exports"
+  },
   "DELETE /notification_methods/{method_id}": {
    "body": [],
    "operation_id": "delete_alert_channel",

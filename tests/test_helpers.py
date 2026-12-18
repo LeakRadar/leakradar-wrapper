@@ -1094,6 +1094,18 @@ class NewOperationsTest(HelperTestCase):
         await self.client.extend_monitors_to_all_datasets([3])
         self.assertEqual(self.body(), {"ids": [3]})
 
+    async def test_delete_export(self):
+        for export in (9, "9", {"export_id": 9, "status": "PENDING"}, {"id": 9, "status": "COMPLETED"}):
+            with self.subTest(export=export):
+                self.sent.clear()
+                await self.client.delete_export(export)
+                self.assertEqual([(r.method, r.url.path) for r in self.sent], [("DELETE", "/exports/9")])
+        self.sent.clear()
+        for wrong in ("../profile", 0, True, {}):
+            with self.subTest(export=wrong), self.assertRaises(ValueError):
+                await self.client.delete_export(wrong)
+        self.assertEqual(self.sent, [])
+
     async def test_new_parameters(self):
         await self.client.list_exports(export_id=9)
         self.assertEqual(self.query(), {"page": "1", "page_size": "20", "export_id": "9"})
